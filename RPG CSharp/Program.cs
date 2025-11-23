@@ -1,19 +1,19 @@
-    using RPG_CSharp.Personagens;
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
+using RPG_CSharp.Personagens;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
-    using System.Threading.Tasks;
+using System.Threading.Tasks;
 
-    namespace RPG_CSharp
+namespace RPG_CSharp
+{
+    internal class Program
     {
-        internal class Program
+        static void Main(string[] args)
         {
-            static void Main(string[] args)
-            {
-                Batalha();
-            }
+            Batalha();
+        }
         //Instancia da classe Mago e Guerreiro e simulação de batalha entre eles.
         //Criação do Método batalha
         public static void Batalha()
@@ -29,35 +29,36 @@ using System.Text;
             Console.WriteLine("1 - Mago");
             Console.WriteLine("2 - Arqueiro");
             Console.WriteLine("3 - Guerreiro");
-            string escolha = Console.ReadLine();
+            bool escolhaValida = false;
+            while (!escolhaValida)
+            {
+                string escolha = Console.ReadLine();
 
 
-            if (escolha == "1")
-            {
-                jogador1 = mago;
-                jogador2 = guerreiro;
+                switch (escolha)
+                {
+                    case "1":
+                        jogador1 = mago;
+                        jogador2 = guerreiro;
+                        break;
+                    case "2":
+                        jogador1 = arqueiro;
+                        jogador2 = mago;
+                        break;
+                    case "3":
+                        jogador1 = guerreiro;
+                        jogador2 = arqueiro;
+                        break;
+                    default:
+                        // Console.WriteLine("Escolha inválida, será atribuído Mago como personagem.");
+                        Console.WriteLine("Escolha inválida, por favor selecione 1, 2 ou 3.");
+                        break;
+                }
             }
-            else if (escolha == "2")
-            {
-                jogador1 = arqueiro;
-                jogador2 = mago;
-            }
-            else if (escolha == "3")
-            {
-                jogador1 = guerreiro;
-                jogador2 = arqueiro;
-            }
-            else
-            {
-                Console.WriteLine("Escolha inválida, será atribuído Mago como personagem.");
-
-            }
-
 
             // Inicio da batalha
             while (jogador1.Vida > 0 && jogador2.Vida > 0)
             {
-              
                 jogador1.ExibirStatus();
                 jogador2.ExibirStatus();
 
@@ -71,11 +72,12 @@ using System.Text;
                 if (acao == 1)
                 {
                     jogador1.Atacar(jogador2);
-                    
+
                 }
-                else {
+                else
+                {
                     jogador1.Especial(jogador2);
-                    
+
                 }
 
                 if (jogador2.Vida <= 0) break;
@@ -95,7 +97,7 @@ using System.Text;
                 else
                 {
                     jogador2.Especial(jogador1);
-                    
+
                 }
 
                 Console.WriteLine("-----------------------------");
@@ -111,8 +113,8 @@ using System.Text;
                 Console.WriteLine("Empate!");
         }
 
-       }
     }
+}
 
-    
-    
+
+
